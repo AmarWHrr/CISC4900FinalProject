@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Annotation Software Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Annotation Software Suite</h1>
+        <p>A Lightweight annotation tool for your browser!</p>
+    </header>
+
+    <main>
+
+        <!-- Video import-->
+        <section class="controls">
+            <h2>Import Video</h2>
+            <input
+                type="file"
+                id="videoInput"
+                accept="video/*"
+            >
+        </section>
+        <!-- Viewport display -->
+        <section class="editor">
+
+            <div class="video-container">
+                <!-- Original video -->
+                <video id="video" controls></video>
+                <!-- Transparent canvas placed over the video -->
+                <canvas id="annotationCanvas"></canvas>
+
+            </div>
+
+            <!-- VIDEO PLAYBACK CONTROLS -->
+            <div class="playback-controls">
+
+                <button id="playButton">Play / Pause</button>
+
+                <span id="timeDisplay">00:00 / 00:00</span>
+
+            </div>
+
+    </main>
+
+    <!-- js files-->
+    <script src="js/video.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
