@@ -69,9 +69,8 @@ The primary goal is to create a simple and efficient annotation workflow for ani
 5. Export the resulting work
 
 ## Considerations
+Since this program has been switched over to a web-application, it would now be possible to host the functionality onto a website, allowing users to visit and use it as intented. 
 
-As this is only a standalone program with no internet connectivity, data collection, or ability to change anything autonomously, it is up to the user to use the program responsibly. 
-The program cannot be held responsible for misuse by a user.
-
-As this program has been switched over to a web-application, it would now be possible to host the functionality onto a website, allowing users to visit and use it as intented. This of course, brings about the possibility for advertisement, data collection, cookies and more. In this use case, I'm obviously not doing such things, but these would quickly become issues that need to be addressed if such a thing were to occur. 
+This of course, brings about the possibility for advertisement, data collection, cookies and more. 
+In this use case I'm obviously not doing such things, however these would quickly become issues that need to be addressed if such a thing were to occur. 
 
