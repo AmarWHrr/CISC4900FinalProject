@@ -1,74 +1,166 @@
-
-// Get the HTML elements we need
 const video = document.getElementById("video");
-const videoInput = document.getElementById("videoInput");
 
+//input handling
+const dropzone = document.getElementById("dropzone");
+const dropzoneMsg = document.querySelector("#dropzone p");
+const dropzoneInput = document.getElementById("dropzoneInput");
+const inputFilename = document.getElementById("inputFilename");
+let targetVideo; //we now have our video at the end.
+
+//video specifics
+//const videoInput = document.getElementById("videoInput");
+const currentFrameDisplay = document.getElementById("currentFrame");
+const totalFramesDisplay = document.getElementById("totalFrames");
+const videoFrameRate = document.getElementById("frameRate");
 
 // IMPORT VIDEO
-// When the user selects a file, load it into the video player.
-videoInput.addEventListener("change", function(event) {
+let mediainfo;
 
-    const file = event.target.files[0];
-    if (!file) return;
+async function initMediaInfo() {
+    mediainfo = await window.MediaInfo.default();
+    console.log("MediaInfo initialized!");
+    return mediainfo;
+}
 
-    // Create a temporary local URL for the selected video
+//essentially an on ready function
+document.addEventListener("DOMContentLoaded", () => {
+    video.removeAttribute('controls');  //removes built in player and audio controls so we can implement our own.
+});
+
+//for if they click on it instead of drag
+dropzone.addEventListener('click', (e) => {
+    dropzoneInput.click();
+    dropzoneInput.onchange = (e) => {
+        upload(e.target.files[0]);
+    }
+});
+
+dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+});
+
+dropzone.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    if (e.dataTransfer.items[0].kind !== "file") {
+        dropzoneMsg.textContent = "Error: Not a file.";
+        throw new Error("Not a file");
+    }
+
+    if (e.dataTransfer.items.length > 1){
+        dropzoneMsg.textContent = "Error: Multiple Files. Please only upload one at a time.";
+        throw new Error("Multiple files selected.");
+    }
+    
+    const filesArray = [...e.dataTransfer.files];
+
+    const isFile = await new Promise((resolve) => {
+        const fr = new FileReader();
+        fr.onprogress = (e) => {
+            if (e.loaded > 50) {
+                fr.abort();
+                resolve(true);
+            }
+        } 
+        fr.onload =() => { resolve(true); }
+        fr.onerror = () => { resolve(false); }
+        fr.readAsArrayBuffer(e.dataTransfer.files[0]);
+});
+
+    if (!isFile) {
+        dropzoneMsg.textContent = "Error: Not a file.";
+        throw new Error("Couldn't read file folder.");
+    }
+
+    if(!filesArray[0].type.startsWith('video/')) {  //kick out anyone who's not a video 
+        dropzoneMsg.textContent = "Not a video file.";
+        throw new Error("Not a video file.");
+    }
+
+
+    dropzoneMsg.textContent = "Thanks for the file ";
+    console.log("File dragged!");
+    upload(filesArray[0]);
+});
+
+video.addEventListener("loadedmetadata", function() {
+    console.log("Video metadata loaded!");
+    console.log("Duration:", video.duration);
+    console.log("Width:", video.videoWidth);
+    console.log("Height:", video.videoHeight);
+});
+
+video.addEventListener("canplay", function() {
+    console.log("Video is ready to play!");
+});
+
+video.addEventListener("error", function() {
+    console.error("Video loading error:", video.error);
+});
+
+async function upload(file) {
+
+    if(!mediainfo){
+       await initMediaInfo();
+    }
+
+    console.log("Imported:", file);
+    //vid gets turned to URL
     const videoURL = URL.createObjectURL(file);
-
     video.src = videoURL;
     video.load();
 
-});
+    try {
+        // Initialize MediaInfo.js
+        const result = await mediainfo.analyzeData(
+            file.size,
+            async (chunkSize, offset) => {
+                const buffer = await file
+                    .slice(offset, offset + chunkSize)
+                    .arrayBuffer();
 
+                return new Uint8Array(buffer);
+            }
+        );
 
-// PLAY / PAUSE
-// Allows the user to control video playback.
-document.getElementById("playButton").addEventListener("click", function() {
+        // Find the video track
+        const videoTrack = result.media.track.find(
+            track => track["@type"] === "Video"
+        );
 
+        if (!videoTrack) {
+            throw new Error("No video track found.");
+        }
+
+        // Extract video information
+        const fps = videoTrack.FrameRate;
+        const totalFrames = videoTrack.FrameCount;
+
+        console.log("Framerate:", fps);
+        console.log("Total frames:", totalFrames);
+
+        // Update HTML displays
+        videoFrameRate.textContent = fps ?? "Unknown";
+        totalFramesDisplay.textContent = totalFrames ?? "Unknown";
+        frameRate = fps;
+        mediainfo.close();
+
+    } catch (error) {
+        console.error("MediaInfo analysis failed:", error);
+        videoFrameRate.textContent = "Unknown";
+        totalFramesDisplay.textContent = "Unknown";
+    }
+    inputFilename.textContent = file.name;
+}
+
+document.getElementById("playButton").addEventListener("click", async function() {
     if (video.paused) {
-        video.play();
+        try {
+            await video.play();
+            console.log("Video playing!");
+        } catch (error) {
+            console.error("Playback failed:", error);
+        }
     } else {
         video.pause();
     }
-
-});
-
-
-// DISPLAY VIDEO TIME
-// Updates the current playback time.
-
-video.addEventListener("timeupdate", function() {
-
-    const current = video.currentTime;
-    const duration = video.duration || 0;
-
-    document.getElementById("timeDisplay").textContent =
-        formatTime(current) + " / " + formatTime(duration);
-
-});
-
-
-// Convert seconds into minutes and seconds #Change this such that you can decide between frames or seconds, 
-// display framerate
-function formatTime(seconds) {
-
-    const minutes = Math.floor(seconds / 60);
-
-    const remainingSeconds = Math.floor(seconds % 60);
-
-    return (
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(remainingSeconds).padStart(2, "0")
-    );
-
-}
-
-
-// Set default trimming values when video loads.
-video.addEventListener("loadedmetadata", function() {
-
-    document.getElementById("startTime").value = 0;
-
-    document.getElementById("endTime").value = video.duration;
-
 });
