@@ -1,66 +1,56 @@
-# CISC 4900 Final Project — Animation Annotation Software Suite
+# CISC 4900 Final Project — Annotation Software Suite
 
-An in-browser html suite designed to streamline the process of **annotating video and animation content**, with an emphasis on **pre-production, review, and quick edits**.
-
-The goal of this project is to provide a lightweight, easy-to-use tool for making notes and visual annotations directly on video content without requiring a full-featured video editing suite.
+An in-browser html suite designed to streamline the process of **annotating video and animation content**, with an emphasis on **pre-production, review, and quick edits**
+The goal of this project was to create a lightweight, easy-to-use tool for making notes and visual annotations directly on video content without requiring a full-featured video editing suite.
 
 ## Features
-
-### Planned
 - **Video Import & Playback**
   - Import video files
   - Play, pause, and navigate through video
   - Frame/time-based seeking
+  - Onionskinning
 
 - **Video Export**
   - Export annotated videos
   - Preserve annotations and edits
 
 - **Refined Seeking**
-  - More precise timeline navigation
   - Frame-by-frame seeking
 
 - **Text Annotations**
   - Add text directly to video frames
-  - Position and edit annotations
 
 - **Pen Tool**
   - Draw directly over video frames
-  - Freehand annotations for quick notes and feedback
-
-- **Additional Editing Tools**
-  - Additional features to support pre-production and review workflows
-  - More functionality to be determined
-
 
 **Languages**
-- Changed over to JS,HTML.
+- JS, CSS, & HTML
 
 **Libraries**
 - MediaRecorder used for Export. 
-Extremely lightweight with the change.
-
-Additional libraries may be added as development progresses.
+- Coloris.js used for color picker.
+	https://coloris.js.org/
+- MediaInfo.js used for handling import in order to fetch relevant metadata like framerate.
+	https://mediainfo.js.org/
 
 ## Development Roadmap
 
 - [X] Import and file playback
-- [ ] Video export
-- [ ] Refine seeking
-- [ ] Add text annotations
-- [ ] Add pen tool annotations
-- [ ] Add additional editing functionality
-- [ ] Determine and implement additional features
+- [X] Video export
+- [X] Refine seeking
+- [X] Add text annotations
+- [X] Add pen tool annotations
+- [X] Add Onionskinning
 
 ## Project Status
 
- **In Development**
+**Complete**
 
-This project is being developed as part of the **CISC 4900 Final Project**.
+This project was developed as part of the **CISC 4900 Final Project**.
 
 ## Goals
 
-The primary goal is to create a simple and efficient annotation workflow for animation and video pre-production. The application should make it easy to:
+The primary goal was to create a simple and efficient annotation workflow for animation and video pre-production. The application should make it easy to:
 
 1. Import existing video content
 2. Navigate through footage quickly

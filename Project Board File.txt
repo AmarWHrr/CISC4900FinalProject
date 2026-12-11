@@ -1,1 +1,7 @@
-Project Board is inside here!
+last week of october: decision to shift over to HTML/CSS/JS after massive FFmpeg issues. Visual Studio giving me massive issues out of nowhere.
+first week of november: the move to HTML begins. implementing video import
+second week of november: Drag and drop functionality and UI improvements.
+third week of november: Drawing and Text on JS Canvas. Functioning but no timeline implemented, using standard layers to build.
+fourth week of november: Colors and timeline.
+first week of december: Onion skinning.
+final week: fixing issues like additional throws and small hiccups.

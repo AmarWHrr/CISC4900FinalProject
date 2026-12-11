@@ -3,11 +3,224 @@
     --bg-color: light-dark(#edefff, #27292d);
     --boxes-color: light-dark(#e3e3e3, #131315);
     --text-color: light-dark(#0b0a0b, #fdfdfd);
+    --myColor: #e1b800;
+}
+
+/* MAIN APPLICATION LAYOUT */
+.app-layout {
+    display: flex;
+
+    /* Place sidebar and editor next to each other */
+    flex-direction: row;
+
+    gap: 5px;
+
+    max-width: 1800px;
+    margin: 10px auto;
+    padding: 10px auto;
+
+    align-items: flex-start;
+}
+
+.sidebar #dropzone {
+    text-align: center;
+    flex: 1;
+    /* Take up all remaining horizontal space */
+    min-width: 0;
+    color: var(--myColor);
+    border-radius: 16px;
+    border: 3px dashed var(--myColor);
+    padding: 3rem;
+    transition: background-color 0.2s, border color 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.sidebar #dropzone img {
+    width: 50px;
+    height: 50px;
+    object-fit: scale-down;
+}
+
+.sidebar #dropzone.dragover {
+    background-color: white;
+}
+
+#dropzoneInput {
+    display: none;
+}
+
+/* Sidebar elements */
+.sidebar {
+    flex: 0.3;
+    min-width: 0;
+}
+/* Video */
+.editor {
+    flex: 1;
+    /* Take up all remaining horizontal space */
+    min-width: 0;
+}
+
+.editor .controls {
+    flex: 1;
+    margin-top: 10px;
+    border-radius: 16px;
+    /* Take up all remaining horizontal space */
+    min-width: 0;
+}
+
+
+/* Make video fill the editor area */
+
+.video-container {
+    width: 100%;
+    position: relative;
+    background-color: black;
+}
+
+/* Keep existing video and canvas styling */
+
+video {
+    display: block;
+    width: 100%;
+}
+
+
+.video-container video {
+    display: block;
+}
+
+#canvasContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+.annotation-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.annotation-layer.active {
+    pointer-events: auto;
+}
+
+.layer-control {
+    padding: 5x;
+    margin: 5px 0;
+    border: 2px solid #ccc;
+    border-radius: 16px;
+}
+
+.layer-control.selected {
+    border: 2px solid var(--myColor);
+    border-radius: 16px;
+}
+
+.layer-control label {
+    display: block;
+    margin-top: 5px;
+}
+
+/* Make sidebar sections compact */
+.sidebar .controls {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 16px; 
+    min-width: 0;
+    position: relative;
+}
+
+/* Make buttons fill the sidebar width */
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+}
+
+
+.sidebar .controls .layers {
+    flex: 0.3;
+    min-width: 0;
+    height: 200px;
+    overflow-y: auto; /*scroll*/
+    padding: 10px;
+    border-radius: 16px;
+
+}
+
+.sidebar .controls .annotationTools {
+    display: flex;
+    padding: 10px;
+}
+
+.sidebar .controls .annotationTools > * {
+    border: 2px solid var(--myColor);
+    border-radius: 16px;
+
+}
+.playback-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+#playButton {
+    width: 110px;
+}
+
+#switchTimelineDisplayMode {
+    width: 150px;
+}
+
+#timeDisplay {
+    text-align: center;
+    flex: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+
+
+.app-layout > .controls {
+    flex: 0 1 200px;
+    min-width: 0;
+}
+
+#inputFilename {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+    
+.sidebar .controls .layerControls {
+    display: flex;
+    padding: 10px;
+}
+
+.sidebar .controls .layerControls  > * {
+    border: 2px solid var(--myColor);
+    border-radius: 16px;
 }
 
 body {
     font-family: Arial, sans-serif;
     color: var(--text-color);
+    filter: drop-shadow(4px 6px 10px rgba(0, 0, 0, 0.4));
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.849);
     margin: 0;
     padding: 0;
     background-color: var(--bg-color);
@@ -16,14 +229,15 @@ body {
 header {
     background-color: var(--boxes-color);
     color: var(--text-color);
-    padding: 20px;
+    padding: 3px;
+    line-height: 10px;
     text-align: center;
 }
 
 main {
     max-width: 1200px;
-    margin: 10px auto;
-    padding: 10px;
+    margin: 5px auto;
+    padding: 5px;
 }
 
 /* CONTROL SECTIONS */
@@ -31,20 +245,96 @@ main {
     background-color:var(--boxes-color);
     color: var(--text-color);
     padding: 20px;
+    border-radius: 16px;
     margin-bottom: 20px;
 }
 
+.header .lightModeToggle > * {
+    position: absolute;
+    float: right;
+}
 /* VIDEO PREVIEW */
 .video-container {
     position: relative;
+    height: 640px;
+    max-height: 800px;
     width: 100%;
     background-color: black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-container.has-video{
+    height: auto;
+    min-height: 0;
 }
 
 /* Original video */
 video {
-    display: block;
+    display: block;       
+    max-height: 800px;    
+    max-width: 100%;  
+    min-height: 640px;    
+    width: auto;          
+    height: auto;         
+    margin: 0 auto;  
+}
+
+.timeline {
+    position: relative;
     width: 100%;
+    height: 80px;
+    background: #252525;
+    cursor: pointer;
+}
+
+.playhead {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 4px;
+    height: 150%;
+    background: red;
+    pointer-events: none;
+    z-index: 9999;
+}
+/* Toggle these in trim mode */
+.trimstart { 
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 3px;
+    height: 150%;
+    background: rgb(255, 255, 255);
+    pointer-events: none;
+}
+.trimend {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    width: 3px;
+    height: 150%;
+    background: rgb(255, 255, 255);
+    pointer-events: none;
+}
+
+.timeline {
+    position: relative;
+}
+
+.keyframe-marker {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    background: #ffcc00;
+    border: 2px solid white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    cursor: pointer;
 }
 
 /* Annotation canvas sits on top of the video */
@@ -81,5 +371,71 @@ button {
 button:hover {
     background-color: #666;
 }
+/* INPUTS */
 
+input {
+    margin: 5px;
+    padding: 7px;
+}
 
+/* EXPORT STATUS */
+
+#exportStatus {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Drawing cursor */
+
+.video-container.drawing canvas {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+/*coloris*/
+#drawColor {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.color-picker-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.controlsPickerPanel {
+    min-width: 0;
+    background-color:var(--boxes-color);
+    color: var(--text-color);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.color-picker-container .clr-field {
+    position: relative;
+}
+
+.color-picker-container .clr-picker {
+    position: relative !important;
+    transform: none !important;
+}
+
+.keyframe-marker.active {
+    background: #22c55e;
+}
+
+.annotationTools button {
+    border: 2px solid #777;
+    filter: grayscale(1);
+}
+
+.annotationTools button.active-tool {
+    border: 2px solid #ffcc00;
+    filter: none;
+}

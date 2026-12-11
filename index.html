@@ -5,9 +5,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Annotation Software Suite</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/coloris.min.css">
 </head>
 
 <body>
@@ -15,120 +15,95 @@
         <h1>Annotation Software Suite</h1>
         <p>A Lightweight annotation tool for your browser!</p>
     </header>
-
-    
 <main class="app-layout">
-
     <!-- LEFT SIDEBAR: All editing tools -->
     <aside class="sidebar">
         <section class="controls">
-         <div id="dropzone">
-            <input type="file" id="dropzoneInput">
-            <img src="./image/upload.png" alt="upload video">
-            <p>Drag & drop your video here, or click to upload your video from a directory.</p>
-        </div>
+            <div id="dropzone">
+                <input type="file" id="dropzoneInput">
+                <img src="./image/upload.png" alt="upload video">
+                <p>Drag & drop your video here, or click to upload your video from a directory.</p>
+            </div>
         </section>
-       
-
         <section class="controls">
-            
-            <h2>Video Information</h2>
-            <p> Filename:
-                <span id="inputFilename">Temp</span>
-            </p>
-            <p> Video Frame Rate:
-                <span id="frameRate">0 Frames Per Second</span>
-            </p>
-            <p> Current Frame: 
-                <span id="currentFrame">0</span>
-            </p>
-            <p>
-                Total Frames:
-                <span id="totalFrames">0</span>
-            </p>
+            <h3>Active Tool</h3>
+                <div class="annotationTools">
+                    <button id="drawButton">Draw</button>
+                    <button id="textButton">Text</button>
+                </div>
+            <div id="toolblurb">AboutTool</div>
+        </section>
+
+        <section class="controlsPickerPanel">
+                <div class="color-picker-container">
+                    <p>Annotation Color</p>
+                    <input type="text" id="drawColor" value="#ff0000" data-coloris>
+                </div>
         </section>
 
         <section class="controls">
-            <h2>Trim Video</h2>
-
-            <label>
-                Start Time:
-                <input type="number" id="startTime" value="0" min="0">
-            </label>
-
-            <label>
-                End Time:
-                <input type="number" id="endTime" value="0" min="0">
-            </label>
-        </section>
-
-        <section class="controls">
-            <button id="drawButton">Freehand Draw</button>
-            <button id="textButton">Add Text</button>
-
-            <button id="clearLayerButton">Clear Layer</button>
-            <button id="newLayerButton">New Layer</button>
-            <button id="duplicateLayerButton">Duplicate Layer</button>
-            <button id="deleteLayerButton">Delete Layer</button>
-
-            <section class="layers">
-                <h3>Layers</h3>
-                <div id="layerList"></div>
-            </section>
-
-            <label>
-                Drawing Color:
-                <input type="color" id="drawColor" value="#ff0000">
-            </label>
-
-            <label>
-                Text:
-                <input type="text" id="annotationText">
-            </label>
+                    <div class="layerControls">
+                        <button id="clearLayerButton">Clear Keyframe</button>
+                        <button id="duplicateLayerButton">Duplicate Keyframe</button>
+                        <button id="deleteLayerButton">Delete Keyframe</button>
+                    </div>   
+                    <div class="layers">
+                    </div>            
         </section>
     </aside>
-
-
     <!-- Center Elements, the editor -->
 <section class="editor">
 
     <div class="video-container">
-
         <video id="video" controls></video>
-
         <div id="canvasContainer"></div>
-
     </div>
-
     <!-- Playback controls belong inside the editor -->
     <section class="controls">
-
-        <h2>Playback</h2>
-
-        <button id="playButton">Play / Pause</button>
-
-        <span id="timeDisplay">00:00 / 00:00</span>
-
+        <div class="playback-toolbar">
+            <button id="jumpNext">Jump to Previous Keyframe</button>
+            <button id="playButton">Play</button>
+            <button id="jumpPrev">Jump to Next Keyframe</button>
+            <span id="timeDisplay">00:00 / 00:00</span>
+            <button id="switchTimelineDisplayMode">Display Frames</button>
+        </div>
+        <div class="timeline" id="timeline">
+            <div class="playhead" id="playhead"></div>
+            <div class="trimstart" id="trimstart"></div>
+            <div class="trimend" id="trimend"></div>
+        </div>
     </section>
-
 </section>
-<!-- Right, export button and maybe something else, or maybe just keep it at the top? -->
+<!-- Right, export button and video info uhhhhh maybe another tool idk -->
 <section class="controls">
     <h2>Export</h2>
         <button id="exportButton">Export Video</button>
         <p id="exportStatus"></p>
+        <h2>Video Information</h2>
+        <p> Filename:
+            <span id="inputFilename">Temp</span>
+        </p>
+        <p> Video Frame Rate:
+            <span id="frameRate">0 Frames Per Second</span>
+        </p>
+        <p> Current Frame: 
+            <span id="currentFrame">0</span>
+        </p>
+        <p>
+            Total Frames:
+            <span id="totalFrames">0</span>
+        </p>
+        <button id="onionSkin">Onionskinning Off</button>
     </section> 
-    
 </main>
-
     <!-- js files-->
     <script src="https://unpkg.com/mediainfo.js/dist/umd/index.js"></script>
     <!--<script src="./lib/mediainfo.min.js"></script> its a shame you dont work-->
     <script src="js/video.js"></script>
     <script src="js/annotations.js"></script>
-    <!--<script src="js/timeline.js"></script>-->
-    <!--<script src="js/export.js"></script>-->
+    <script src="js/timeline.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/coloris.min.js"></script>
     <script src="js/app.js"></script>
-
 </body>
 </html>

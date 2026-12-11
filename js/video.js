@@ -5,11 +5,11 @@ const dropzone = document.getElementById("dropzone");
 const dropzoneMsg = document.querySelector("#dropzone p");
 const dropzoneInput = document.getElementById("dropzoneInput");
 const inputFilename = document.getElementById("inputFilename");
+const playLabel = document.getElementById("playButton");
 let targetVideo; //we now have our video at the end.
-
+let fps;
 //video specifics
-//const videoInput = document.getElementById("videoInput");
-const currentFrameDisplay = document.getElementById("currentFrame");
+
 const totalFramesDisplay = document.getElementById("totalFrames");
 const videoFrameRate = document.getElementById("frameRate");
 
@@ -75,23 +75,24 @@ dropzone.addEventListener('drop', async (e) => {
         dropzoneMsg.textContent = "Not a video file.";
         throw new Error("Not a video file.");
     }
-
-
-    dropzoneMsg.textContent = "Thanks for the file ";
-    console.log("File dragged!");
     upload(filesArray[0]);
 });
 
 video.addEventListener("loadedmetadata", function() {
     console.log("Video metadata loaded!");
+    if (!videoContainer.classList.contains("has-video")) {
+    videoContainer.classList.add("has-video");
+}
     console.log("Duration:", video.duration);
     console.log("Width:", video.videoWidth);
     console.log("Height:", video.videoHeight);
 });
 
-video.addEventListener("canplay", function() {
-    console.log("Video is ready to play!");
+/*
+(video.addEventListener("canplay", function() {
+console.log("Video is ready to play!");
 });
+*/
 
 video.addEventListener("error", function() {
     console.error("Video loading error:", video.error);
@@ -108,7 +109,8 @@ async function upload(file) {
     const videoURL = URL.createObjectURL(file);
     video.src = videoURL;
     video.load();
-
+    targetVideo = file;
+    window.originalVideoFile = file;
     try {
         // Initialize MediaInfo.js
         const result = await mediainfo.analyzeData(
@@ -132,7 +134,7 @@ async function upload(file) {
         }
 
         // Extract video information
-        const fps = videoTrack.FrameRate;
+        fps = videoTrack.FrameRate;
         const totalFrames = videoTrack.FrameCount;
 
         console.log("Framerate:", fps);
@@ -144,23 +146,41 @@ async function upload(file) {
         frameRate = fps;
         mediainfo.close();
 
+      
+
     } catch (error) {
         console.error("MediaInfo analysis failed:", error);
         videoFrameRate.textContent = "Unknown";
         totalFramesDisplay.textContent = "Unknown";
     }
     inputFilename.textContent = file.name;
+    dropzoneMsg.textContent = file.name + "\nready for editing!";
+    console.log(file.name + " now ready for editing!");
 }
 
 document.getElementById("playButton").addEventListener("click", async function() {
     if (video.paused) {
         try {
             await video.play();
+            playLabel.textContent = "Pause";
             console.log("Video playing!");
         } catch (error) {
             console.error("Playback failed:", error);
         }
     } else {
         video.pause();
+        playLabel.textContent = "Play";
     }
+});
+
+video.addEventListener("pause", function() {
+
+    playLabel.textContent = "Play";
+
+});
+
+video.addEventListener("playing", function() {
+
+    playLabel.textContent = "Pause";
+
 });
